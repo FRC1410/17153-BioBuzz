@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Subsystem;
 
+import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
 import static org.firstinspires.ftc.teamcode.Util.ID.SPINDEXER_ID;
 import static org.firstinspires.ftc.teamcode.Util.ID.SPINSERVOID;
 import static org.firstinspires.ftc.teamcode.Util.ID.TRANSFERSERVOID;
@@ -12,16 +13,19 @@ import org.firstinspires.ftc.teamcode.Util.RobotStates.SpindexerStates;
 import com.pedropathing.controllers.PIDController;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.CRServoImpl;
+import com.qualcomm.robotcore.hardware.CRServoImplEx;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.MotorControlAlgorithm;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ServoImplEx;
+
 public class Spindexer {
     private DcMotorEx dexter;
-    private CRServo spinServo;
-    private Servo transferServo;
+    private CRServoImplEx spinServo;
+    private ServoImplEx transferServo;
     private int pos;
     private int desiredPos;
     private RobotStates.SpindexerStates dexterState;
@@ -30,8 +34,9 @@ public class Spindexer {
         this.dexter = hardwareMap.get(DcMotorEx.class, SPINDEXER_ID);
         this.dexter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(DEXTER_P, DEXTER_I, DEXTER_D, 0.1, MotorControlAlgorithm.PIDF));
         this.dexter.setPositionPIDFCoefficients(DEXTER_P);
-        this.spinServo = hardwareMap.get(CRServo.class, SPINSERVOID);
-        this.transferServo = hardwareMap.get(Servo.class, TRANSFERSERVOID);
+        this.spinServo = hardwareMap.get(CRServoImplEx.class, SPINSERVOID);
+        this.spinServo.setDirection(FORWARD);
+        this.transferServo = hardwareMap.get(ServoImplEx.class, TRANSFERSERVOID);
 //        this.dexter.setZeroPowerBehavior();
     }
     public void run(){
@@ -41,18 +46,7 @@ public class Spindexer {
         }else{
             dexterState = SpindexerStates.ROTATING;
         }
-        switch (dexterState){
-            case NEUTRAL:
-                this.dexter.setPower(0);
-                this.spinServo.setPower(0);
-                this.transferServo.setPosition(0);
-                break;
-            case ROTATING:
-                this.dexter.setPower(.9);
-                this.spinServo.setPower(0.9);
-                this.transferServo.setPosition(0.25);
-                break;
-        }
+
     }
     public void gotoPos(RobotStates.SpindexerStates state){
         this.dexterState = state;
@@ -86,9 +80,24 @@ public class Spindexer {
             this.dexter.setPower(.9);
     }
     public void updatePos(){
-        this.pos = this.dexter.getCurrentPosition();
-        if(pos == desiredPos){
-            this.dexter.setPower(0);
+        if(!(this.dexterState == SpindexerStates.NEUTRAL || this.dexterState == SpindexerStates.ROTATING)) {
+            this.pos = this.dexter.getCurrentPosition();
+            if (pos == desiredPos) {
+                this.dexter.setPower(0);
+            }
+        }else{
+            switch (dexterState){
+                case NEUTRAL:
+                    this.dexter.setPower(0);
+                    this.spinServo.setPower(0);
+                    this.transferServo.setPosition(0);
+                    break;
+                case ROTATING:
+                    this.dexter.setPower(.9);
+                    this.spinServo.setPower(0.9);
+                    this.transferServo.setPosition(0.25);
+                    break;
+            }
         }
 
     }
