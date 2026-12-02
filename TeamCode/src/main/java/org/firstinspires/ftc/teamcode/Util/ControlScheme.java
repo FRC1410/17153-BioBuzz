@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import java.util.function.Supplier;
 
 public class ControlScheme {
+
     //Drivetrain
     public static Supplier<Float> DRIVE_STRAFE;
     public static Supplier<Float> DRIVE_FB;
@@ -29,12 +30,17 @@ public class ControlScheme {
     public static Supplier<Boolean> TURRET_HOOD_LOW;
     public static Supplier<Boolean> TURRET_HOOD_HALF;
     public static Supplier<Boolean> TURRET_HOOD_HIGH;
+    //Storage
+    public static Supplier<Boolean> DEXTER_TOGGLE;
+    public static Supplier<Boolean> DEXTER_P1;
+    public static Supplier<Boolean> DEXTER_P2;
+    public static Supplier<Boolean> DEXTER_P3;
+    public static Supplier<Boolean> DEXTER_P4;
 
     public static void initDriver(Gamepad gamepad1) {
         DRIVE_STRAFE = () -> gamepad1.left_stick_x;
         DRIVE_FB = () -> gamepad1.left_stick_y;
         DRIVE_ROTATE = () -> gamepad1.right_stick_x;
-        DRIVE_SLOW_MODE = () -> gamepad1.b;
         DRIVE_SLOW_MODE = () -> gamepad1.a;
         INTAKE_IN = () -> gamepad1.right_trigger;
         INTAKE_OUT = () -> gamepad1.left_trigger;
@@ -47,5 +53,11 @@ public class ControlScheme {
         TURRET_HOOD_LOW = () -> (boolean) gamepad2.a;
         TURRET_HOOD_HALF = () -> (boolean) gamepad2.b;
         TURRET_HOOD_HIGH = () -> (boolean) gamepad2.x;
+
+        DEXTER_P1 = () -> gamepad2.dpad_left;
+        DEXTER_P2 = () -> gamepad2.dpad_down;
+        DEXTER_P3 = () -> gamepad2.dpad_right;
+        DEXTER_P4 = () -> gamepad2.dpad_up;
+        DEXTER_TOGGLE = () -> gamepad2.right_bumper;
     }
 }
