@@ -48,7 +48,7 @@ public class Robot extends OpMode {
         //this.turret.goToTargetPos();
 
 
-        if(ControlScheme.SHOOT_TURRET.get()> 0.1 ){
+        if(ControlScheme.SHOOT_TURRET.get()> 0.05 ){
             if(ControlScheme.SHOOT_TURRET.get() < .51){
                 this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.HALF);
             }else{
