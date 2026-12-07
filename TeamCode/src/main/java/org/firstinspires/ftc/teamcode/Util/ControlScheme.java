@@ -14,15 +14,6 @@ public class ControlScheme {
     //Intake
     public static Supplier<Float> INTAKE_IN;
     public static Supplier<Float> INTAKE_OUT;
-
-    public static Supplier<Float> FEED;
-
-    //SUSAN
-    public static Supplier<Boolean> SUSAN_MANUAL_ONE;
-    public static Supplier<Boolean> SUSAN_MANUAL_TWO;
-    public static Supplier<Boolean> SUSAN_MANUAL_THREE;
-
-    public static Supplier<Float> SUSAN_ADJUST;
     public static Supplier<Double> SHOOT_TURRET;
     public static Supplier<Double> SPIN_TURRET_X;
     public static Supplier<Double> SPIN_TURRET_Y;
@@ -36,10 +27,7 @@ public class ControlScheme {
     public static Supplier<Boolean> DEXTER_P2;
     public static Supplier<Boolean> DEXTER_P3;
     public static Supplier<Boolean> DEXTER_P4;
-
-    public static Supplier<Boolean> CONTINUOUS_SERVO_TOGGLE;
-    public static Supplier<Float> SHOOT;
-    public static Supplier<Float> REVERSE;
+    
     public static void initDriver(Gamepad gamepad1) {
         DRIVE_STRAFE = () -> -(gamepad1.left_stick_x);
         DRIVE_FB = () -> gamepad1.left_stick_y;
