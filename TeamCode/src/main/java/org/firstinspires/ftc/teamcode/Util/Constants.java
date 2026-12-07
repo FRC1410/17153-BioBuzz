@@ -33,6 +33,5 @@ public class Constants {
             RevHubOrientationOnRobot.UsbFacingDirection.LEFT;
     public static RevHubOrientationOnRobot HUB_ORIENTATION =
             new RevHubOrientationOnRobot(LOGO_FACING_DIRECTION, USB_FACING_DIRECTION);
+    public static final double THROUGH_BORE_TICKS_PER_REVOLUTION = 8192; //Encoder ticks per revolution
 }
-
-

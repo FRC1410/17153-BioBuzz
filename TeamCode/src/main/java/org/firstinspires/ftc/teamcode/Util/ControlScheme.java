@@ -37,6 +37,9 @@ public class ControlScheme {
     public static Supplier<Boolean> DEXTER_P3;
     public static Supplier<Boolean> DEXTER_P4;
 
+    public static Supplier<Boolean> CONTINUOUS_SERVO_TOGGLE;
+    public static Supplier<Float> SHOOT;
+    public static Supplier<Float> REVERSE;
     public static void initDriver(Gamepad gamepad1) {
         DRIVE_STRAFE = () -> -(gamepad1.left_stick_x);
         DRIVE_FB = () -> gamepad1.left_stick_y;

@@ -15,4 +15,7 @@ public class IDs {
     public interface Vision{
         String CAM_ID = "Webcam 1";
     }
+
+
+    public static final String INTAKE_MOTOR_ID = "Intake";
 }

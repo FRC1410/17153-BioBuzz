@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Vision.Vision;
 
 
 import org.firstinspires.ftc.teamcode.Subsystem.Drivetrain;
+import org.firstinspires.ftc.teamcode.Subsystem.Intake;
 import org.firstinspires.ftc.teamcode.Util.ControlScheme;
 import org.firstinspires.ftc.teamcode.Util.Toggle;
 
@@ -31,6 +32,7 @@ public class Robot extends OpMode {
 
     private final Turret turret = new Turret();
     private Vision vision;
+    private final Intake intake = new Intake();
 
     @Override
     public void init() {
@@ -38,6 +40,8 @@ public class Robot extends OpMode {
         ControlScheme.initOperator(gamepad2);
 
         this.drivetrain.init(hardwareMap);
+
+        this.intake.init(hardwareMap);
         this.vision = new Vision(hardwareMap);
         telemetry.update();
         turret.init(hardwareMap, vision, telemetry);
@@ -61,6 +65,8 @@ public class Robot extends OpMode {
                 ControlScheme.DRIVE_ROTATE.get(),
                 ControlScheme.DRIVE_SLOW_MODE.get()
         );
+
+        this.intake.runIntake(ControlScheme.INTAKE_IN.get() - ControlScheme.INTAKE_OUT.get());
         this.turret.setTargetSpinPosition(
                 (Math.atan2(ControlScheme.SPIN_TURRET_Y.get(), ControlScheme.SPIN_TURRET_X.get())+Math.PI)
                 /(2*Math.PI)
