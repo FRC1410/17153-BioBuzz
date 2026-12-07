@@ -23,24 +23,20 @@ public class ControlScheme {
     public static Supplier<Boolean> SUSAN_MANUAL_THREE;
 
     public static Supplier<Float> SUSAN_ADJUST;
+    public static Supplier<Double> SHOOT_TURRET;
+    public static Supplier<Double> SPIN_TURRET_X;
+    public static Supplier<Double> SPIN_TURRET_Y;
 
-    public static Supplier<Boolean> SUSAN_LIFT = () -> false;
+    public static Supplier<Boolean> TURRET_HOOD_LOW;
+    public static Supplier<Boolean> TURRET_HOOD_HALF;
+    public static Supplier<Boolean> TURRET_HOOD_HIGH;
+    //Storage
+    public static Supplier<Boolean> DEXTER_TOGGLE;
+    public static Supplier<Boolean> DEXTER_P1;
+    public static Supplier<Boolean> DEXTER_P2;
+    public static Supplier<Boolean> DEXTER_P3;
+    public static Supplier<Boolean> DEXTER_P4;
 
-    //SHOOTER
-    public static Supplier<Boolean> SHOOTER_CYCLE;
-    public static Supplier<Boolean> SHOOTER_REVERSE;
-
-    //HOOD SERVO
-    public static Supplier<Boolean> HOOD_POS_ONE;
-    public static Supplier<Boolean> HOOD_POS_TWO;
-    public static Supplier<Boolean> HOOD_POS_THREE;
-    public static Supplier<Boolean> HOOD_POS_FOUR;
-    public static Supplier<Boolean> HOOD_POS_FIVE;
-
-    //CONTINUOUS SERVO
-    public static Supplier<Boolean> CONTINUOUS_SERVO_TOGGLE;
-    public static Supplier<Float> SHOOT;
-    public static Supplier<Float> REVERSE;
     public static void initDriver(Gamepad gamepad1) {
         DRIVE_STRAFE = () -> -(gamepad1.left_stick_x);
         DRIVE_FB = () -> gamepad1.left_stick_y;
@@ -51,14 +47,17 @@ public class ControlScheme {
     }
 
     public static void initOperator(Gamepad gamepad2) {
-        SHOOTER_CYCLE = () -> gamepad2.right_bumper;
-        SHOOTER_REVERSE = () -> gamepad2.left_bumper;
-        FEED = () -> gamepad2.right_trigger;
+        SHOOT_TURRET  = () -> (double) gamepad2.right_trigger;
+        SPIN_TURRET_X = () -> (double) gamepad2.right_stick_x;
+        SPIN_TURRET_Y = () -> (double) gamepad2.right_stick_y;
+        TURRET_HOOD_LOW = () -> (boolean) gamepad2.a;
+        TURRET_HOOD_HALF = () -> (boolean) gamepad2.b;
+        TURRET_HOOD_HIGH = () -> (boolean) gamepad2.x;
 
-        HOOD_POS_ONE = () -> gamepad2.dpad_left;
-        HOOD_POS_TWO = () -> gamepad2.dpad_down;
-        HOOD_POS_THREE = () -> gamepad2.dpad_right;
-        HOOD_POS_FOUR = () -> gamepad2.dpad_up;
-        HOOD_POS_FIVE = () -> gamepad2.right_stick_button;
+        DEXTER_P1 = () -> gamepad2.dpad_left;
+        DEXTER_P2 = () -> gamepad2.dpad_down;
+        DEXTER_P3 = () -> gamepad2.dpad_right;
+        DEXTER_P4 = () -> gamepad2.dpad_up;
+        DEXTER_TOGGLE = () -> gamepad2.right_bumper;
     }
 }

@@ -1,26 +1,55 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.teamcode.Util.ControlScheme.*;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.HoodStates.UP;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.HoodStates.HALFWAY;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.HoodStates.LOW;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.TurretSpeeds.HALF;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.Subsystem.Turret;
+import org.firstinspires.ftc.teamcode.Util.ControlScheme;
+import org.firstinspires.ftc.teamcode.Util.RobotStates;
+import org.firstinspires.ftc.teamcode.Vision.Vision;
+
 
 import org.firstinspires.ftc.teamcode.Subsystem.Drivetrain;
 import org.firstinspires.ftc.teamcode.Util.ControlScheme;
 import org.firstinspires.ftc.teamcode.Util.Toggle;
 
+import org.firstinspires.ftc.teamcode.Subsystem.Spindexer;
+import org.firstinspires.ftc.teamcode.Util.ControlScheme;
+import org.firstinspires.ftc.teamcode.Util.RobotStates;
+
 @TeleOp
 public class Robot extends OpMode {
+    private final Spindexer dexter = new Spindexer();
     private final Drivetrain drivetrain = new Drivetrain();
+    private final ControlScheme controlScheme = new ControlScheme();
 
-    private final Toggle drivetrainToggle = new Toggle();
+    private final Turret turret = new Turret();
+    private Vision vision;
 
+    @Override
     public void init() {
         ControlScheme.initDriver(gamepad1);
         ControlScheme.initOperator(gamepad2);
-        this.drivetrain.init(hardwareMap);
-    }
 
+        this.drivetrain.init(hardwareMap);
+        this.vision = new Vision(hardwareMap);
+        telemetry.update();
+        turret.init(hardwareMap, vision, telemetry);
+        ControlScheme.initDriver(gamepad1);
+        ControlScheme.initOperator(gamepad2);
+        this.dexter.init(hardwareMap);
+    }
     public void doTelemetry() {
-        this.drivetrain.drivetrainData(telemetry);
+//        this.hoodServo.hoodTelem(telemetry);
+//        this.shooter.addTelemetry(telemetry);
+        this.dexter.addTelemetry(telemetry);
+//        this.drivetrain.drivetrainData(telemetry);
         telemetry.update();
     }
 
@@ -30,7 +59,57 @@ public class Robot extends OpMode {
                 ControlScheme.DRIVE_STRAFE.get(),
                 ControlScheme.DRIVE_FB.get(),
                 ControlScheme.DRIVE_ROTATE.get(),
-                drivetrainToggle.toggleButton(ControlScheme.DRIVE_SLOW_MODE.get())
+                ControlScheme.DRIVE_SLOW_MODE.get()
         );
+        this.turret.setTargetSpinPosition(
+                (Math.atan2(ControlScheme.SPIN_TURRET_Y.get(), ControlScheme.SPIN_TURRET_X.get())+Math.PI)
+                /(2*Math.PI)
+        ); // bring into range of 0-1 to align with
+//        this.turret.goToTargetPos();
+        //this.turret.visionLoop();
+        this.turret.goToTargetPos();
+
+
+        if(ControlScheme.SHOOT_TURRET.get()> 0.05 ){
+            if(ControlScheme.SHOOT_TURRET.get() < .51){
+                this.turret.shootTurret(HALF);
+            }else{
+                this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.FULL);
+            }
+        }else{
+            this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.STOP);
+        }
+
+        this.dexter.updatePos();
+        if(DEXTER_P1.get()){
+            System.out.println("HI");
+            this.dexter.gotoPos(RobotStates.SpindexerStates.P1);
+        }
+        if(DEXTER_P2.get()){
+            System.out.println("HEWO");
+            this.dexter.gotoPos(RobotStates.SpindexerStates.P2);
+        }
+        if(DEXTER_P3.get()){
+            System.out.println("WEEEE");
+            this.dexter.gotoPos(RobotStates.SpindexerStates.P3);
+        }
+        if(DEXTER_P4.get()){
+            System.out.println("WA");
+            this.dexter.gotoPos(RobotStates.SpindexerStates.P4);
+        }
+        if(DEXTER_TOGGLE.get()){
+            this.dexter.run();
+        }
+        doTelemetry();
+
+        if(TURRET_HOOD_HIGH.get()){
+            this.turret.setHoodServoPos(UP);
+        }
+        if(TURRET_HOOD_HALF.get()){
+            this.turret.setHoodServoPos(HALFWAY);
+        }
+        if(TURRET_HOOD_LOW.get()){
+            this.turret.setHoodServoPos(LOW);
+        }
     }
 }
