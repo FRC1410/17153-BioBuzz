@@ -56,25 +56,25 @@ public class Spindexer {
         switch (state){
             case P1:
                 System.out.println("1");
-                this.dexter.setTargetPosition((pos-(pos % 28))+0); //Leave the +0 so we know it's 0.
+                this.dexter.setTargetPosition((pos-(pos % 8192))+0); //Leave the +0 so we know it's 0.
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P2:
                 System.out.println("2");
-                this.dexter.setTargetPosition((pos-(pos % 28))+7);
+                this.dexter.setTargetPosition((pos-(pos % 8192))+2048);
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P3:
                 System.out.println("3");
-                this.dexter.setTargetPosition((pos-(pos % 28))+14);
+                this.dexter.setTargetPosition((pos-(pos % 8192))+4096);
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P4:
                 System.out.println("4");
-                this.dexter.setTargetPosition((pos-(pos % 28))+21);
+                this.dexter.setTargetPosition((pos-(pos % 8192))+6144);
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
