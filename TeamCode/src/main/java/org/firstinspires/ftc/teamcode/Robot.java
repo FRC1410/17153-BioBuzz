@@ -1,6 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
 import static org.firstinspires.ftc.teamcode.Util.ControlScheme.*;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.HoodStates.UP;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.HoodStates.HALFWAY;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.HoodStates.LOW;
+import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.TurretSpeeds.HALF;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -59,21 +63,23 @@ public class Robot extends OpMode {
         );
         this.turret.setTargetSpinPosition(
                 (Math.atan2(ControlScheme.SPIN_TURRET_Y.get(), ControlScheme.SPIN_TURRET_X.get())+Math.PI)
-                /(2*Math.PI)); // bring into range of 0-1 to align with
+                /(2*Math.PI)
+        ); // bring into range of 0-1 to align with
 //        this.turret.goToTargetPos();
-        this.turret.visionLoop();
-        //this.turret.goToTargetPos();
+        //this.turret.visionLoop();
+        this.turret.goToTargetPos();
 
 
         if(ControlScheme.SHOOT_TURRET.get()> 0.05 ){
             if(ControlScheme.SHOOT_TURRET.get() < .51){
-                this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.HALF);
+                this.turret.shootTurret(HALF);
             }else{
                 this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.FULL);
             }
         }else{
             this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.STOP);
         }
+
         this.dexter.updatePos();
         if(DEXTER_P1.get()){
             System.out.println("HI");
@@ -95,5 +101,15 @@ public class Robot extends OpMode {
             this.dexter.run();
         }
         doTelemetry();
+
+        if(TURRET_HOOD_HIGH.get()){
+            this.turret.setHoodServoPos(UP);
+        }
+        if(TURRET_HOOD_HALF.get()){
+            this.turret.setHoodServoPos(HALFWAY);
+        }
+        if(TURRET_HOOD_LOW.get()){
+            this.turret.setHoodServoPos(LOW);
+        }
     }
 }
