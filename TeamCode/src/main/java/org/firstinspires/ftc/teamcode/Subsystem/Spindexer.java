@@ -48,6 +48,8 @@ public class Spindexer {
         dexertimer.reset();
         this.dexter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         dexterState = SpindexerStates.ROTATING;
+        this.spinServo.setPower(0.9);
+        this.transferServo.setPosition(-0.35);
     }
     public void stop(){
         dexterState = SpindexerStates.NEUTRAL;
@@ -106,10 +108,6 @@ public class Spindexer {
                     this.transferServo.setPosition(0);
                     break;
                 case ROTATING:
-
-                    this.spinServo.setPower(0.9);
-                    this.transferServo.setPosition(-0.35);
-
                     if(dexertimer.time() > 5) {
                         this.dexter.setPower(-.9);
                     }
