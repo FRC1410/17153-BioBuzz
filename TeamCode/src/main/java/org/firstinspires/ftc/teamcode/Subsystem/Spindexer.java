@@ -21,6 +21,9 @@ import com.qualcomm.robotcore.hardware.MotorControlAlgorithm;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import java.util.concurrent.TimeUnit;
 
 public class Spindexer {
     private DcMotorEx dexter;
@@ -30,6 +33,7 @@ public class Spindexer {
     private int desiredPos;
     private String thingy;
     private RobotStates.SpindexerStates dexterState;
+    private ElapsedTime dexertimer = new ElapsedTime(ElapsedTime.Resolution.SECONDS);
 
     public void init(HardwareMap hardwareMap){
         this.dexter = hardwareMap.get(DcMotorEx.class, SPINDEXER_ID);
@@ -41,18 +45,22 @@ public class Spindexer {
 //        this.dexter.setZeroPowerBehavior();
     }
     public void run(){
+        dexertimer.reset();
         this.dexter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        if(dexterState != SpindexerStates.NEUTRAL){
-            dexterState = SpindexerStates.NEUTRAL;
-        }else{
-            dexterState = SpindexerStates.ROTATING;
-        }
-
+        dexterState = SpindexerStates.ROTATING;
+    }
+    public void stop(){
+        dexterState = SpindexerStates.NEUTRAL;
+    }
+    public void runCR(){
+        this.spinServo.setPower(.9);
+    }
+    public void stopCR(){
+        this.spinServo.setPower(0);
     }
     public void gotoPos(RobotStates.SpindexerStates state){
         this.dexterState = state;
 //        this.dexter.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        this.dexter.setPower(.9);
         switch (state){
             case P1:
                 System.out.println("1");
@@ -79,6 +87,7 @@ public class Spindexer {
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
         }
+        this.dexter.setPower(.9);
 
     }
     public void updatePos(){
@@ -88,25 +97,23 @@ public class Spindexer {
             if (pos == desiredPos) {
                 this.dexter.setPower(0);
             }
-//            else {
-//                if (pos != desiredPos) {
-//                    this.dexter.setPower(0);
-//                }else{
-//                    this.dexter.setPower(0);
-//                }
-//            }
         }else{
             this.thingy = "bongo";
             switch (dexterState){
                 case NEUTRAL:
                     this.dexter.setPower(0);
                     this.spinServo.setPower(0);
-                    //this.transferServo.setPosition(0);
+                    this.transferServo.setPosition(0);
                     break;
                 case ROTATING:
-                    this.dexter.setPower(-.9);
+
                     this.spinServo.setPower(0.9);
-                    //this.transferServo.setPosition(0.25);
+                    this.transferServo.setPosition(-0.35);
+
+                    if(dexertimer.time() > 5) {
+                        this.dexter.setPower(-.9);
+                    }
+
                     break;
             }
         }

@@ -103,8 +103,17 @@ public class Robot extends OpMode {
             System.out.println("WA");
             this.dexter.gotoPos(RobotStates.SpindexerStates.P4);
         }
-        if(DEXTER_TOGGLE.get()){
+        if(DEXTER_RUN.get()){
             this.dexter.run();
+        }
+        if(DEXTER_STOP.get()){
+            this.dexter.stop();
+        }
+        if(CR_RUN.get()){
+            this.dexter.runCR();
+        }
+        if(CR_STOP.get()){
+            this.dexter.stopCR();
         }
         doTelemetry();
 

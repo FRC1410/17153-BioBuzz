@@ -22,12 +22,16 @@ public class ControlScheme {
     public static Supplier<Boolean> TURRET_HOOD_HALF;
     public static Supplier<Boolean> TURRET_HOOD_HIGH;
     //Storage
-    public static Supplier<Boolean> DEXTER_TOGGLE;
+    public static Supplier<Boolean> DEXTER_STOP;
+    public static Supplier<Boolean> DEXTER_RUN;
+    public static Supplier<Boolean> CR_STOP;
+    public static Supplier<Boolean> CR_RUN;
+
     public static Supplier<Boolean> DEXTER_P1;
     public static Supplier<Boolean> DEXTER_P2;
     public static Supplier<Boolean> DEXTER_P3;
     public static Supplier<Boolean> DEXTER_P4;
-    
+
     public static void initDriver(Gamepad gamepad1) {
         DRIVE_STRAFE = () -> -(gamepad1.left_stick_x);
         DRIVE_FB = () -> gamepad1.left_stick_y;
@@ -35,6 +39,8 @@ public class ControlScheme {
         DRIVE_SLOW_MODE = () -> gamepad1.a;
         INTAKE_IN = () -> gamepad1.right_trigger;
         INTAKE_OUT = () -> gamepad1.left_trigger;
+        DEXTER_RUN = () -> gamepad1.right_bumper;
+        DEXTER_STOP = () -> gamepad1.left_bumper;
     }
 
     public static void initOperator(Gamepad gamepad2) {
@@ -49,6 +55,8 @@ public class ControlScheme {
         DEXTER_P2 = () -> gamepad2.dpad_down;
         DEXTER_P3 = () -> gamepad2.dpad_right;
         DEXTER_P4 = () -> gamepad2.dpad_up;
-        DEXTER_TOGGLE = () -> gamepad2.right_bumper;
+        CR_RUN = () -> gamepad2.right_bumper;
+        CR_STOP = () -> gamepad2.left_bumper;
+
     }
 }
