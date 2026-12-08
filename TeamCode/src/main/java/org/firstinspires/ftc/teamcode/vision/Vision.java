@@ -33,7 +33,7 @@ public class Vision {
             VisionConstants.initConstants();
             // this defines all the wanted keys for us
             AprilTagLibrary.Builder tagLib = new AprilTagLibrary.Builder();
-            for (int tagID : new int[]{0}){
+            for (int tagID : VisionConstants.idPivotMap.keySet()){
                 tagLib.addTag(tagID, "TagID"+tagID, TAG_WIDTH, DistanceUnit.INCH);
             }
             // This is the camera data, and where we get said data.
@@ -63,7 +63,7 @@ public class Vision {
     private double redHiveAngle = -1;
 
     public double[] getRobotPoseFromTag(AprilTagSingleDetection tag){
-        // TODO: simplify to raw arithmatic for efficiency
+        // TODO: simplify to raw arithmetic for efficiency
         // 0.Gather raw tag data
         TagPivotPoint tagPivot = VisionConstants.idPivotMap.get(tag.id);
         AprilTagPoseRaw tagRaw = tag.rawPose;
@@ -83,7 +83,7 @@ public class Vision {
         // 4.Create transform to take anything form camera space and converts into pivot point space
         //Ψ = atan2(-r_y,r_x) (+π if tag is flipped)
         //R_cam->Piv = R_z(Ψ)*L
-        double Ψ = Math.atan2(-r.get(1,0),r.get(0,0));
+        double Ψ = Math.atan2(-r.get(1,0),r.get(0,0)); // ...and because I keep forgetting: Ψ is "Psi"
         if (tagPivot.flippedTag()) Ψ+=Math.PI; // if the tag is flipped, then we add pi to rotate it by 90deg
         double Ψsin = Math.sin(Ψ); // reduces redundant calculations
         double Ψcos = Math.cos(Ψ);

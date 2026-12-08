@@ -60,13 +60,17 @@ public class VisionConstants {
         {0, Math.sin(cameraPitchRad), Math.cos(cameraPitchRad)}});
         // this is where we put all the pivot point data for all the tags
         // TODO: revise all of these points
+
+        // because PP decided that this seasons field was from 0-141.5 inches (to account for barrier thickness)
+        // this now corrects the pivots positioning from the old 0-144 inch scale.
+        double fieldCenter = 70.75;
         double pivotHeight = 43.95;
 
-        double redHiveX = 60;
-        double redHiveY = 72;
+        double redHiveX = fieldCenter - 12;
+        double redHiveY = fieldCenter;
 
-        double blueHiveX = 84;
-        double blueHiveY = 72;
+        double blueHiveX = fieldCenter + 12;
+        double blueHiveY = fieldCenter;
         // RED
         idPivotMap.put(30, new TagPivotPoint(RED,false,redHiveX-6.5,redHiveY,pivotHeight));
         idPivotMap.put(31, new TagPivotPoint(RED,false,redHiveX-2.75,redHiveY,pivotHeight));
