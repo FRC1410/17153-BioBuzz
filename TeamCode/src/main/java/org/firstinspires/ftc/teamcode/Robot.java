@@ -76,7 +76,7 @@ public class Robot extends OpMode {
 //                ,1), -1)
             ); // Div by 2pi to turn radians into revolutions
         }
-        this.turret.visionLoop();
+        //this.turret.visionLoop();
         this.turret.goToTargetPos();
 
 
@@ -92,19 +92,15 @@ public class Robot extends OpMode {
 
         this.dexter.updatePos();
         if(DEXTER_P1.get()){
-            System.out.println("HI");
             this.dexter.gotoPos(RobotStates.SpindexerStates.P1);
         }
         if(DEXTER_P2.get()){
-            System.out.println("HEWO");
             this.dexter.gotoPos(RobotStates.SpindexerStates.P2);
         }
         if(DEXTER_P3.get()){
-            System.out.println("WEEEE");
             this.dexter.gotoPos(RobotStates.SpindexerStates.P3);
         }
         if(DEXTER_P4.get()){
-            System.out.println("WA");
             this.dexter.gotoPos(RobotStates.SpindexerStates.P4);
         }
         if(DEXTER_RUN.get()){
