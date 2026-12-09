@@ -31,7 +31,7 @@ public class Spindexer {
     private ServoImplEx transferServo;
     private int pos;
     private int desiredPos = 0;
-    private String thingy;
+    private String thingy; //Testing thing for telemetry to put stuff in that's basically it
     private RobotStates.SpindexerStates dexterState;
     private ElapsedTime dexertimer = new ElapsedTime(ElapsedTime.Resolution.SECONDS);
 
@@ -44,46 +44,49 @@ public class Spindexer {
         this.transferServo = hardwareMap.get(ServoImplEx.class, TRANSFERSERVOID);
 //        this.dexter.setZeroPowerBehavior();
     }
+
+    /**
+     * Starts continuous rotation of dexer
+     */
     public void run(){
         dexertimer.reset();
         this.dexter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         dexterState = SpindexerStates.ROTATING;
 
     }
+
+    /**
+     * Stops continuous rotation of dexer
+     */
     public void stop(){
         dexertimer.reset();
         dexterState = SpindexerStates.NEUTRAL;
     }
-    public void runCR(){
-        this.spinServo.setPower(.9);
-    }
-    public void stopCR(){
-        this.spinServo.setPower(0);
-    }
+
+    /**
+     * Tells the spindexer to go to a desired encoder tick(out of 8192 on a throughbore or 28 if just using the REV motor)
+     * @param state this is the state you want the dexer to go to, based off of your statemachine
+     */
     public void gotoPos(RobotStates.SpindexerStates state){
         this.dexterState = state;
 //        this.dexter.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         switch (state){
             case P1:
-                System.out.println("1");
                 this.dexter.setTargetPosition(-((pos-(pos % 8192))+0)); //Leave the +0 so we know it's 0.
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P2:
-                System.out.println("2");
                 this.dexter.setTargetPosition(-((pos-(pos % 8192))+2048));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P3:
-                System.out.println("3");
                 this.dexter.setTargetPosition(-((pos-(pos % 8192))+4096));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P4:
-                System.out.println("4");
                 this.dexter.setTargetPosition(-((pos-(pos % 8192))+6144));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
@@ -92,6 +95,10 @@ public class Spindexer {
         this.dexter.setPower(.7);
 
     }
+
+    /**
+     * This is where we actually update the power being sent places based on states changed in other files, with the exception being {@link #gotoPos}
+     */
     public void updatePos(){
         if(!(this.dexterState == SpindexerStates.NEUTRAL || this.dexterState == SpindexerStates.ROTATING)) {
             this.thingy = "hi";
@@ -122,6 +129,11 @@ public class Spindexer {
         }
 
     }
+
+    /**
+     * Adds telemetry to telemetry. . .
+     * @param telemetry feed in your {@link Telemetry} object here
+     */
     public void addTelemetry(Telemetry telemetry) {
         telemetry.addData("State", this.dexterState);
         telemetry.addData("Busy", this.dexter.isBusy());
