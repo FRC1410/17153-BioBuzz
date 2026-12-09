@@ -72,22 +72,22 @@ public class Spindexer {
 //        this.dexter.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         switch (state){
             case P1:
-                this.dexter.setTargetPosition(-((pos-(pos % 8192))+0)); //Leave the +0 so we know it's 0.
+                this.dexter.setTargetPosition(pos + 0); //Leave the +0 so we know it's 0.
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P2:
-                this.dexter.setTargetPosition(-((pos-(pos % 8192))+2048));
+                this.dexter.setTargetPosition(pos+2048);
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P3:
-                this.dexter.setTargetPosition(-((pos-(pos % 8192))+4096));
+                this.dexter.setTargetPosition(pos+4096);
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P4:
-                this.dexter.setTargetPosition(-((pos-(pos % 8192))+6144));
+                this.dexter.setTargetPosition((pos+6144));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
@@ -102,7 +102,7 @@ public class Spindexer {
     public void updatePos(){
         if(!(this.dexterState == SpindexerStates.NEUTRAL || this.dexterState == SpindexerStates.ROTATING)) {
             this.thingy = "hi";
-            this.pos = this.dexter.getCurrentPosition();
+            this.pos = this.dexter.getCurrentPosition() % 8192;
             if (pos == desiredPos) {
                 this.dexter.setPower(0);
             }

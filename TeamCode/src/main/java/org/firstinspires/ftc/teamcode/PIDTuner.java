@@ -39,28 +39,6 @@ public class PIDTuner extends OpMode {
 //        this.shooter.addTelemetry(telemetry);
         this.dexter.addTelemetry(telemetry);
 //        this.drivetrain.drivetrainData(telemetry);
-        telemetry.update();
-    }
-    @Override
-    public void loop() {
-        doTelemetry();
-
-        if (gamepad2.yWasPressed()) {
-            DEXTER_P += increments[incrementsIndex];
-        } else if (gamepad2.aWasPressed()){
-            DEXTER_P -= increments[incrementsIndex];
-        } else if (gamepad2.bWasPressed()){
-            DEXTER_I += increments[incrementsIndex];
-        } else if (gamepad2.xWasPressed()){
-            DEXTER_I -= increments[incrementsIndex];
-        }
-
-        if (gamepad2.rightStickButtonWasPressed()) {
-            incrementsIndex += 1;
-        } else if (gamepad2.leftStickButtonWasPressed()) {
-            incrementsIndex -= 1;
-        }
-
         telemetry.addLine(
                 "P: " + DEXTER_P +
                         "\nIncrement: " + increments[incrementsIndex]
@@ -73,6 +51,29 @@ public class PIDTuner extends OpMode {
                 "D: " + DEXTER_D +
                         "\nIncrement: " + increments[incrementsIndex]
         );
+        telemetry.update();
+    }
+    @Override
+    public void loop() {
+        doTelemetry();
+
+        if (gamepad2.yWasPressed()) {
+            DEXTER_P += increments[incrementsIndex % 6];
+        } else if (gamepad2.aWasPressed()){
+            DEXTER_P -= increments[incrementsIndex % 6];
+        } else if (gamepad2.bWasPressed()){
+            DEXTER_I += increments[incrementsIndex % 6];
+        } else if (gamepad2.xWasPressed()){
+            DEXTER_I -= increments[incrementsIndex % 6];
+        }
+
+        if (gamepad2.rightStickButtonWasPressed()) {
+            incrementsIndex += 1;
+        } else if (gamepad2.leftStickButtonWasPressed()) {
+            incrementsIndex -= 1;
+        }
+
+
         this.dexter.updatePos();
         if(DEXTER_P1.get()){
             this.dexter.gotoPos(RobotStates.SpindexerStates.P1);
