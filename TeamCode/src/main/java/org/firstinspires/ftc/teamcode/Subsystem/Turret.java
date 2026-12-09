@@ -2,13 +2,15 @@ package org.firstinspires.ftc.teamcode.Subsystem;
 
 import static org.firstinspires.ftc.teamcode.Util.Constants.Turret.*;
 import static org.firstinspires.ftc.teamcode.Util.IDs.Turret.*;
-import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.TurretSpeeds.*;
+import static org.firstinspires.ftc.teamcode.Util.Tuning.*;
 import static org.firstinspires.ftc.teamcode.Util.Tuning.Turret.*;
 import static org.firstinspires.ftc.teamcode.Util.RobotStates.Turret.*;
 
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -90,7 +92,7 @@ public class Turret {
      * Sets the target position for the turret
      * @param _targetPos the target position, in turret revolutions
      */
-    public void setTargetSpinPosition(double _targetPos) {
+    public void setTargetPos(double _targetPos) {
         targetPos = _targetPos;
     }
 
@@ -120,6 +122,8 @@ public class Turret {
         telemetry.addData("Calculation: ", calc);
 
         this.spinMotor.setPower(Math.max(-0.5, Math.min(0.5, -calc)));
+
+        telemetry.addData("Speed", shootMotor.getVelocity());
     }
 
     /**
@@ -129,9 +133,17 @@ public class Turret {
     public void setHoodServoPos(HoodStates state) {
         switch (state) {
             case UP -> hoodServo.setPosition(1);
-            case HALFWAY -> hoodServo.setPosition(0.5);
-            case LOW  -> hoodServo.setPosition(0);
+            case HALFWAY -> hoodServo.setPosition(0.75);
+            case LOW  -> hoodServo.setPosition(0.5);
         }
+    }
+
+    /**
+     * Sets the position for the servo to go to
+     * @param angle angle to go to
+     */
+    public void setHoodServoPos(double angle) {
+        hoodServo.setPosition(angle);
     }
 
     /**
@@ -149,7 +161,7 @@ public class Turret {
         AprilTagDetection detection = vision.getDetection();
         if (detection == null) {
             telemetry.addData("Error", "Correcting by " + this.correction);
-            setTargetSpinPosition((getSpinPos() + correction) % 1);
+            setTargetPos((getSpinPos() + correction) % 1);
             return;
         } else if (detection.ftcPose == null) {
             telemetry.addData("Error", "Error");
@@ -160,6 +172,6 @@ public class Turret {
 
         double calc = aimController.calculate(0, error);
 
-        setTargetSpinPosition((getSpinPos() + calc) % 1);
+        setTargetPos((getSpinPos() + calc) % 1);
     }
 }

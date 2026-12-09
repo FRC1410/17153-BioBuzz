@@ -30,7 +30,7 @@ public class Spindexer {
     private CRServoImpl spinServo;
     private ServoImplEx transferServo;
     private int pos;
-    private int desiredPos;
+    private int desiredPos = 0;
     private String thingy;
     private RobotStates.SpindexerStates dexterState;
     private ElapsedTime dexertimer = new ElapsedTime(ElapsedTime.Resolution.SECONDS);
@@ -48,10 +48,10 @@ public class Spindexer {
         dexertimer.reset();
         this.dexter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         dexterState = SpindexerStates.ROTATING;
-        this.spinServo.setPower(0.9);
-        this.transferServo.setPosition(-0.35);
+
     }
     public void stop(){
+        dexertimer.reset();
         dexterState = SpindexerStates.NEUTRAL;
     }
     public void runCR(){
@@ -66,30 +66,30 @@ public class Spindexer {
         switch (state){
             case P1:
                 System.out.println("1");
-                this.dexter.setTargetPosition((pos-(pos % 8192))+0); //Leave the +0 so we know it's 0.
+                this.dexter.setTargetPosition(-((pos-(pos % 8192))+0)); //Leave the +0 so we know it's 0.
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P2:
                 System.out.println("2");
-                this.dexter.setTargetPosition((pos-(pos % 8192))+2048);
+                this.dexter.setTargetPosition(-((pos-(pos % 8192))+2048));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P3:
                 System.out.println("3");
-                this.dexter.setTargetPosition((pos-(pos % 8192))+4096);
+                this.dexter.setTargetPosition(-((pos-(pos % 8192))+4096));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
             case P4:
                 System.out.println("4");
-                this.dexter.setTargetPosition((pos-(pos % 8192))+6144);
+                this.dexter.setTargetPosition(-((pos-(pos % 8192))+6144));
                 desiredPos = this.dexter.getTargetPosition();
                 this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
                 break;
         }
-        this.dexter.setPower(.9);
+        this.dexter.setPower(.7);
 
     }
     public void updatePos(){
@@ -100,16 +100,21 @@ public class Spindexer {
                 this.dexter.setPower(0);
             }
         }else{
-            this.thingy = "bongo";
+            //this.thingy = "bongo";
             switch (dexterState){
                 case NEUTRAL:
                     this.dexter.setPower(0);
                     this.spinServo.setPower(0);
-                    this.transferServo.setPosition(0);
+                    if(this.dexertimer.time() > 0.6) {
+                        this.transferServo.setPosition(0.5);
+                    }
                     break;
                 case ROTATING:
-                    if(dexertimer.time() > 5) {
-                        this.dexter.setPower(-.9);
+                    this.spinServo.setPower(1);
+                    this.transferServo.setPosition(-0.5);
+                    if(dexertimer.time() > .6) {
+                        this.dexter.setPower(-.7);
+                        //this.thingy = "I WOULD ROTATE IF I WORKED BUT NU UH";
                     }
 
                     break;
@@ -122,7 +127,7 @@ public class Spindexer {
         telemetry.addData("Busy", this.dexter.isBusy());
         telemetry.addData("POSITION", this.dexter.getCurrentPosition());
         telemetry.addData("DESIRED", this.dexter.getTargetPosition());
-        telemetry.addData("DEBUG", thingy);
+        telemetry.addData("DEBUG", this.transferServo.getPosition());
     }
 
 }

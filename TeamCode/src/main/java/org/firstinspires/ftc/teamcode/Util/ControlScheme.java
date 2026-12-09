@@ -24,8 +24,6 @@ public class ControlScheme {
     //Storage
     public static Supplier<Boolean> DEXTER_STOP;
     public static Supplier<Boolean> DEXTER_RUN;
-    public static Supplier<Boolean> CR_STOP;
-    public static Supplier<Boolean> CR_RUN;
 
     public static Supplier<Boolean> DEXTER_P1;
     public static Supplier<Boolean> DEXTER_P2;
@@ -55,8 +53,8 @@ public class ControlScheme {
         DEXTER_P2 = () -> gamepad2.dpad_down;
         DEXTER_P3 = () -> gamepad2.dpad_right;
         DEXTER_P4 = () -> gamepad2.dpad_up;
-        CR_RUN = () -> gamepad2.right_bumper;
-        CR_STOP = () -> gamepad2.left_bumper;
+        DEXTER_RUN = () -> gamepad2.right_bumper;
+        DEXTER_STOP = () -> gamepad2.left_bumper;
 
     }
 }

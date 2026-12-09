@@ -67,12 +67,16 @@ public class Robot extends OpMode {
         );
 
         this.intake.runIntake(ControlScheme.INTAKE_IN.get() - ControlScheme.INTAKE_OUT.get());
-        this.turret.setTargetSpinPosition(
-                (Math.atan2(ControlScheme.SPIN_TURRET_Y.get(), ControlScheme.SPIN_TURRET_X.get())+Math.PI)
-                /(2*Math.PI)
-        ); // bring into range of 0-1 to align with
-//        this.turret.goToTargetPos();
-        //this.turret.visionLoop();
+        if (Math.abs(ControlScheme.SPIN_TURRET_Y.get()) + Math.abs(ControlScheme.SPIN_TURRET_X.get()) > 0.1){
+            this.turret.setTargetPos(
+//                Math.max(Math.min(
+                    (Math.atan2(
+                            ControlScheme.SPIN_TURRET_Y.get(), ControlScheme.SPIN_TURRET_X.get()
+                    ) / (Math.PI * 2))
+//                ,1), -1)
+            ); // Div by 2pi to turn radians into revolutions
+        }
+        this.turret.visionLoop();
         this.turret.goToTargetPos();
 
 
@@ -108,12 +112,6 @@ public class Robot extends OpMode {
         }
         if(DEXTER_STOP.get()){
             this.dexter.stop();
-        }
-        if(CR_RUN.get()){
-            this.dexter.runCR();
-        }
-        if(CR_STOP.get()){
-            this.dexter.stopCR();
         }
         doTelemetry();
 
