@@ -1,16 +1,17 @@
 package org.firstinspires.ftc.teamcode.Subsystem;
 
 import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
+import static org.firstinspires.ftc.teamcode.Util.Constants.Turret.TICKS_PER_TURRET_REVOLUTION;
 import static org.firstinspires.ftc.teamcode.Util.ID.SPINDEXER_ID;
 import static org.firstinspires.ftc.teamcode.Util.ID.SPINSERVOID;
 import static org.firstinspires.ftc.teamcode.Util.ID.TRANSFERSERVOID;
 import static org.firstinspires.ftc.teamcode.Util.Tuning.*;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Util.PIDController;
 import org.firstinspires.ftc.teamcode.Util.RobotStates;
 import org.firstinspires.ftc.teamcode.Util.RobotStates.SpindexerStates;
 
-import com.pedropathing.controllers.PIDController;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.CRServoImpl;
 import com.qualcomm.robotcore.hardware.CRServoImplEx;
@@ -29,6 +30,7 @@ public class Spindexer {
     private DcMotorEx dexter;
     private CRServoImpl spinServo;
     private ServoImplEx transferServo;
+    private PIDController dexterController;
     private int pos;
     private int desiredPos = 0;
     private String thingy; //Testing thing for telemetry to put stuff in that's basically it
@@ -37,12 +39,14 @@ public class Spindexer {
 
     public void init(HardwareMap hardwareMap){
         this.dexter = hardwareMap.get(DcMotorEx.class, SPINDEXER_ID);
-        this.dexter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(DEXTER_P, DEXTER_I, DEXTER_D, 0.1, MotorControlAlgorithm.PIDF));
-        this.dexter.setPositionPIDFCoefficients(DEXTER_P);
+//        this.dexter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(DEXTER_P, DEXTER_I, DEXTER_D, 0.1, MotorControlAlgorithm.PIDF));
+//        this.dexter.setPositionPIDFCoefficients(DEXTER_P);
         this.spinServo = hardwareMap.get(CRServoImpl.class, SPINSERVOID);
         this.spinServo.setDirection(FORWARD);
         this.transferServo = hardwareMap.get(ServoImplEx.class, TRANSFERSERVOID);
 //        this.dexter.setZeroPowerBehavior();
+        this.dexterController = new PIDController(DEXTER_P, DEXTER_I, DEXTER_D);
+        this.dexterState = SpindexerStates.P1;
     }
 
     /**
@@ -70,30 +74,7 @@ public class Spindexer {
     public void gotoPos(RobotStates.SpindexerStates state){
         this.dexterState = state;
 //        this.dexter.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
-        switch (state){
-            case P1:
-                this.dexter.setTargetPosition(pos + 0); //Leave the +0 so we know it's 0.
-                desiredPos = this.dexter.getTargetPosition();
-                this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-                break;
-            case P2:
-                this.dexter.setTargetPosition(pos+2048);
-                desiredPos = this.dexter.getTargetPosition();
-                this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-                break;
-            case P3:
-                this.dexter.setTargetPosition(pos+4096);
-                desiredPos = this.dexter.getTargetPosition();
-                this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-                break;
-            case P4:
-                this.dexter.setTargetPosition((pos+6144));
-                desiredPos = this.dexter.getTargetPosition();
-                this.dexter.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
-                break;
-        }
-        this.dexter.setPower(.7);
-
+//
     }
 
     /**
@@ -101,11 +82,35 @@ public class Spindexer {
      */
     public void updatePos(){
         if(!(this.dexterState == SpindexerStates.NEUTRAL || this.dexterState == SpindexerStates.ROTATING)) {
-            this.thingy = "hi";
+//            this.thingy = "hi";
             this.pos = this.dexter.getCurrentPosition() % 8192;
-            if (pos == desiredPos) {
-                this.dexter.setPower(0);
+            double targetPos = switch (this.dexterState) {
+                case P1 -> 1024;
+                case P2 -> 3072;
+                case P3 -> 5120;
+                case P4 -> 7178;
+                default -> 0;
+            };
+//            double calc = dexterController.calculate(
+//                    targetPos,
+//                    pos / TICKS_PER_TURRET_REVOLUTION
+//            );
+            double calc;
+            if (pos - targetPos > 4096) {
+                double error = targetPos + 8192 - pos;
+                calc = error * DEXTER_P;
+            } else if (pos - targetPos < -4096) {
+                double error = -targetPos + 8192 + pos;
+                calc = error * DEXTER_P;
+            } else {
+                double error = pos - targetPos;
+                calc = -error * DEXTER_P;
             }
+
+            this.dexter.setPower(Math.max(-0.3, Math.min(0.3, -calc)));
+//            if (pos == desiredPos) {
+//                this.dexter.setPower(0);
+//            }
         }else{
             //this.thingy = "bongo";
             switch (dexterState){
@@ -137,7 +142,7 @@ public class Spindexer {
     public void addTelemetry(Telemetry telemetry) {
         telemetry.addData("State", this.dexterState);
         telemetry.addData("Busy", this.dexter.isBusy());
-        telemetry.addData("POSITION", this.dexter.getCurrentPosition());
+        telemetry.addData("OUTPUT", this.dexter.getPower());
         telemetry.addData("DESIRED", this.dexter.getTargetPosition());
         telemetry.addData("DEBUG", this.transferServo.getPosition());
     }

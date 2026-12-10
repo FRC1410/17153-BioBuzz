@@ -40,12 +40,10 @@ public class PIDTuner extends OpMode {
         this.dexter.addTelemetry(telemetry);
 //        this.drivetrain.drivetrainData(telemetry);
         telemetry.addLine(
-                "P: " + DEXTER_P +
-                        "\nIncrement: " + increments[incrementsIndex]
+                "P: " + DEXTER_P
         );
         telemetry.addLine(
-                "I: " + DEXTER_I +
-                        "\nIncrement: " + increments[incrementsIndex]
+                "I: " + DEXTER_I
         );
         telemetry.addLine(
                 "D: " + DEXTER_D +
@@ -62,9 +60,9 @@ public class PIDTuner extends OpMode {
         } else if (gamepad2.aWasPressed()){
             DEXTER_P -= increments[incrementsIndex % 6];
         } else if (gamepad2.bWasPressed()){
-            DEXTER_I += increments[incrementsIndex % 6];
+            DEXTER_D += increments[incrementsIndex % 6];
         } else if (gamepad2.xWasPressed()){
-            DEXTER_I -= increments[incrementsIndex % 6];
+            DEXTER_D -= increments[incrementsIndex % 6];
         }
 
         if (gamepad2.rightStickButtonWasPressed()) {
