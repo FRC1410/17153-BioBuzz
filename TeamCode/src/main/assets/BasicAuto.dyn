@@ -1,0 +1,15 @@
+def_path Main start
+    AddData "Starting shooter"
+    Update
+
+    jFunc startDexer
+    jFunc startShooter
+    sleep 2000
+
+    Clear
+    AddData "Shooting"
+    Update
+    jFunc stopDexer
+end
+
+autoPath Main

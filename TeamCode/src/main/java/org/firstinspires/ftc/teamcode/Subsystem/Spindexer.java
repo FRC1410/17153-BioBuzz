@@ -132,7 +132,10 @@ public class Spindexer {
                     break;
             }
         }
+    }
 
+    public void feedShooter(){
+        this.transferServo.setPosition(0.5);
     }
 
     /**

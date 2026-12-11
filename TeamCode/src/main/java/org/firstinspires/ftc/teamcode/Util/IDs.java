@@ -7,8 +7,8 @@ public class IDs {
     public static final String BACK_RIGHT_MOTOR_ID = "4";
     public static final String CONTROL_HUB_IMU = "IMU";
     public interface Turret{
-        String TURRET_SPIN_MOTOR_ID = "Turret Spin";
-        String TURRET_MOTOR_ID = "Turret";
+        String TURRET_SPIN_MOTOR_ID = "Turret Spin"; // runs the thing that makes the shooty spinny thing spin
+        String TURRET_MOTOR_ID = "Turret"; // runs the shooty spinny thing
         String HOOD_SERVO_ID = "Hood";
     }
 

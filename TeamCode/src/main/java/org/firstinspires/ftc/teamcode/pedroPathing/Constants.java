@@ -1,11 +1,79 @@
 package org.firstinspires.ftc.teamcode.pedroPathing;
 
+import com.pedropathing.algorithm.Foresight;
+import com.pedropathing.algorithm.ForesightConfig;
+import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Matrix;
+import com.pedropathing.math.Vector2D;
+import com.pedropathing.revhub.drivetrains.Mecanum;
+import com.pedropathing.revhub.drivetrains.MecanumConfig;
+import com.pedropathing.revhub.localizers.TwoWheelConfig;
+import com.pedropathing.revhub.localizers.TwoWheelLocalizer;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.Util.ID;
+import org.firstinspires.ftc.teamcode.Util.IDs;
+
 public class Constants {
+    // TODO: check motor directions
+    public static MecanumConfig drivetrainConfig = new MecanumConfig(
+            c -> {
+                c.frontLeftName.set(IDs.FRONT_LEFT_MOTOR_ID);
+                c.backLeftName.set(IDs.BACK_LEFT_MOTOR_ID);
+                c.frontRightName.set(IDs.FRONT_RIGHT_MOTOR_ID);
+                c.backRightName.set(IDs.BACK_RIGHT_MOTOR_ID);
+
+                c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
+            }
+    );
+    public static TwoWheelConfig localizerConfig = new TwoWheelConfig(c->{
+        // TODO update with actual values from PP autoTuner
+        c.xPodName.set(IDs.BACK_RIGHT_MOTOR_ID);
+        c.xPodOffset.set(0.0);
+        c.xPodDirection.set(0.0);
+
+        c.yPodName.set(IDs.BACK_RIGHT_MOTOR_ID);
+        c.yPodOffset.set(0.0);
+        c.yPodDirection.set(0.0);
+
+        c.strafeTicksToInches.set(0.0);
+        c.forwardTicksToInches.set(0.0);
+
+        c.imuName.set(ID.CONTROL_HUB_IMU);
+        c.imu.set(null); // idek man
+    });
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            // TODO update with actual values from PP autoTuner
+            c -> {
+                Controller primaryTranslationalForward = Controller.proportional(0.3);
+                Controller secondaryTranslationalForward = Controller.proportional(0.1);
+                Controller primaryTranslationalLateral = Controller.proportional(0.3);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.1);
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+                c.coast.set(Controller.proportionalFeedforward(0.010978350889324107));
+                c.brake.set(Controller.proportionalFeedforward(0.008731598255925491));
+                c.headingFeedback.set(Controller.proportional(5.258721785960744));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.05642143125655298, 0.0063829525363003695));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.10605894992901523, 0.08719146175596092));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0014663966976606565, 0.0013837064502458813));
+                c.maxAchievableForwardVelocity.set(72.72923108818539);
+                c.maxAchievableStrafeVelocity.set(52.34323936525474);
+                c.naturalForwardDeceleration.set(85.01144677379789);
+                c.naturalStrafeDeceleration.set(104.49787535782846);
+            }
+    );
+
     public static Follower create(HardwareMap h) {
-        // return new Follower(Drivetrain, Localizer, Foresight);
-        return null;
+        return new Follower(
+                new TwoWheelLocalizer(h,localizerConfig),
+                new Mecanum(h,drivetrainConfig),
+                new Foresight(foresightConfig)
+        );
     }
 }

@@ -45,7 +45,7 @@ public class Vision {
                     .build();
             // This is the connection to the physical camera, including the id
             VisionPortal.Builder vision_portal_builder = new VisionPortal.Builder();
-            vision_portal_builder.setCamera(hardwareMapCool.get(WebcamName.class,CAM_ID)); // TODO: put in IDs class
+            vision_portal_builder.setCamera(hardwareMapCool.get(WebcamName.class,CAM_ID));
             vision_portal_builder.setCameraResolution(new Size(640, 480));
             vision_portal_builder.addProcessor(april_tag);
 
