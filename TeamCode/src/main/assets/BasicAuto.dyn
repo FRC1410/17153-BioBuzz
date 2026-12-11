@@ -2,14 +2,20 @@ def_path Main start
     AddData "Starting shooter"
     Update
 
-    jFunc startDexer
     jFunc startShooter
-    sleep 2000
+    Sleep 2000
 
     Clear
     AddData "Shooting"
     Update
+    jFunc runDexer
+    Sleep 1000
+
+    Clear
+    AddData "Stopping"
+    Update
     jFunc stopDexer
+    jFunc stopShooter
 end
 
 autoPath Main

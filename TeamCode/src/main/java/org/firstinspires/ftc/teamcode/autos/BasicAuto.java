@@ -37,6 +37,7 @@ public class BasicAuto extends DynOpMode {
         dexer.init(hardwareMap);
 
         registerJFunc("startShooter",this::spoolSooter);
+        registerJFunc("stopShooter",this::stopShooter);
 
         registerJFunc("runDexer", this::runDexer);
         registerJFunc("stopDexer", this::stopDexer);
@@ -45,6 +46,10 @@ public class BasicAuto extends DynOpMode {
     public void spoolSooter(){
         turret.shootTurret(RobotStates.Turret.TurretSpeeds.HALF);
     }
+    public void stopShooter(){
+        turret.shootTurret(RobotStates.Turret.TurretSpeeds.STOP);
+    }
+
     public void runDexer(){
         dexer.run();
     }
