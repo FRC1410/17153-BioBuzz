@@ -90,25 +90,25 @@ public class Robot extends OpMode {
 //            this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.STOP);
         }
 
-        this.dexter.updatePos();
-        if(DEXTER_P1.get()){
-            this.dexter.gotoPos(RobotStates.SpindexerStates.P1);
-        }
-        if(DEXTER_P2.get()){
-            this.dexter.gotoPos(RobotStates.SpindexerStates.P2);
-        }
-        if(DEXTER_P3.get()){
-            this.dexter.gotoPos(RobotStates.SpindexerStates.P3);
-        }
-        if(DEXTER_P4.get()){
-            this.dexter.gotoPos(RobotStates.SpindexerStates.P4);
-        }
-        if(DEXTER_RUN.get()){
-            this.dexter.run();
-        }
-        if(DEXTER_STOP.get()){
-            this.dexter.stop();
-        }
+//        this.dexter.updatePos();
+//        if(DEXTER_P1.get()){
+//            this.dexter.gotoPos(RobotStates.SpindexerStates.P1);
+//        }
+//        if(DEXTER_P2.get()){
+//            this.dexter.gotoPos(RobotStates.SpindexerStates.P2);
+//        }
+//        if(DEXTER_P3.get()){
+//            this.dexter.gotoPos(RobotStates.SpindexerStates.P3);
+//        }
+//        if(DEXTER_P4.get()){
+//            this.dexter.gotoPos(RobotStates.SpindexerStates.P4);
+//        }
+//        if(DEXTER_RUN.get()){
+//            this.dexter.run();
+//        }
+//        if(DEXTER_STOP.get()){
+//            this.dexter.stop();
+//        }
         doTelemetry();
 
         if(TURRET_HOOD_HIGH.get()){

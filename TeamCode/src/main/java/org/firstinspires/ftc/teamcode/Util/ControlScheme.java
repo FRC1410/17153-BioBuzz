@@ -55,6 +55,5 @@ public class ControlScheme {
         DEXTER_P4 = () -> gamepad2.dpad_up;
         DEXTER_RUN = () -> gamepad2.right_bumper;
         DEXTER_STOP = () -> gamepad2.left_bumper;
-
     }
 }
