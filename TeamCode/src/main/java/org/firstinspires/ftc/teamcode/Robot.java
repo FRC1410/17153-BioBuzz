@@ -77,7 +77,8 @@ public class Robot extends OpMode {
             ); // Div by 2pi to turn radians into revolutions
         }
         //this.turret.visionLoop();
-        this.turret.goToTargetPos();
+
+        // this.turret.goToTargetPos();
 
 
         if(ControlScheme.SHOOT_TURRET.get()> 0.05 ){
