@@ -85,10 +85,10 @@ public class Spindexer {
 //            this.thingy = "hi";
             this.pos = this.dexter.getCurrentPosition() % 8192;
             double targetPos = switch (this.dexterState) {
-                case P1 -> 1024;
-                case P2 -> 3072;
-                case P3 -> 5120;
-                case P4 -> 7178;
+                case P1 -> 0;
+                case P2 -> 2048;
+                case P3 -> 4096;
+                case P4 -> 6144;
                 default -> 0;
             };
 //            double calc = dexterController.calculate(
@@ -96,18 +96,23 @@ public class Spindexer {
 //                    pos / TICKS_PER_TURRET_REVOLUTION
 //            );
             double calc;
+            double error;
             if (pos - targetPos > 4096) {
-                double error = targetPos + 8192 - pos;
+                error = targetPos + 8192 - pos;
                 calc = error * DEXTER_P;
             } else if (pos - targetPos < -4096) {
-                double error = -targetPos + 8192 + pos;
+                error = -targetPos + 8192 + pos;
                 calc = error * DEXTER_P;
             } else {
-                double error = pos - targetPos;
+                error = pos - targetPos;
                 calc = -error * DEXTER_P;
             }
 
-            this.dexter.setPower(Math.max(-0.3, Math.min(0.3, -calc)));
+            if (Math.abs(error) > 50) {
+                this.dexter.setPower(Math.max(-0.5, Math.min(0.5, -calc)));
+            } else {
+                this.dexter.setPower(0);
+            }
 //            if (pos == desiredPos) {
 //                this.dexter.setPower(0);
 //            }
@@ -128,6 +133,8 @@ public class Spindexer {
                         this.dexter.setPower(-.7);
                         //this.thingy = "I WOULD ROTATE IF I WORKED BUT NU UH";
                     }
+
+                    this.dexterState = SpindexerStates.P1;
 
                     break;
             }

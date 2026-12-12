@@ -10,7 +10,7 @@ public class Tuning {
         double TURRET_AIM_I = 0.0;
         double TURRET_AIM_D = 0.0;
     }
-    public static double DEXTER_P = 0.7;
+    public static double DEXTER_P = (double) 8 / 8192;
     public static double DEXTER_I = 0.0;
     public static double DEXTER_D = 0.0;
 }

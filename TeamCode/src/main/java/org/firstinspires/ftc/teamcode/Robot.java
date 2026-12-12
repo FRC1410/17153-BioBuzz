@@ -81,13 +81,13 @@ public class Robot extends OpMode {
 
 
         if(ControlScheme.SHOOT_TURRET.get()> 0.05 ){
-            if(ControlScheme.SHOOT_TURRET.get() < .51){
-                this.turret.shootTurret(HALF);
-            }else{
+//            if(ControlScheme.SHOOT_TURRET.get() < .51){
+//                this.turret.shootTurret(HALF);
+//            }else{
                 this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.FULL);
-            }
-        }else{
-            this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.STOP);
+//            }
+//        }else{
+//            this.turret.shootTurret(RobotStates.Turret.TurretSpeeds.STOP);
         }
 
         this.dexter.updatePos();
