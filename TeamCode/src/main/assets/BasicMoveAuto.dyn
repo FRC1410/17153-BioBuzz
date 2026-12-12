@@ -1,0 +1,33 @@
+def_path Main start
+    AddData "Starting shooter"
+    Update
+
+    jFunc startShooter
+    Sleep 2000
+
+    Clear
+    AddData "Shooting"
+    Update
+    jFunc runDexer
+    Sleep 1000
+
+    Clear
+    AddData "Stopping shooter"
+    Update
+    jFunc stopDexer
+    jFunc stopShooter
+    Sleep 500
+
+    Clear
+    AddData "Moving Forward"
+    Update
+    jFunc moveForward
+    Sleep 500 // MODIFY THIS VALUE OF MS TO CHANGE FOR HOW LONG THE DRIVETRAIN RUNS FORWARD
+
+    Clear
+    AddData "Stopping drivetrain"
+    Update
+    jFunc stopDrive
+end
+
+autoPath Main
